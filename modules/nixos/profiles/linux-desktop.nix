@@ -29,7 +29,6 @@ in
       pipewire.enable = true;
       fstrim.enable = true;
       piavpn.enable = true;
-      nautilus.enable = true;
     };
 
     boot = {
