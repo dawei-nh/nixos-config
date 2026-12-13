@@ -24,6 +24,7 @@ in
       xdgOpenUsePortal = true;
       wlr.enable = false;
     };
+    xdg.mime.defaultApplications."inode/directory" = "org.kde.dolphin.desktop";
     environment.systemPackages = with pkgs; [
       where-is-my-sddm-theme
       adwaita-icon-theme
