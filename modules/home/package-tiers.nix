@@ -10,6 +10,23 @@ let
     else
       null;
   lightforge = inputs.lightforge.packages.${pkgs.stdenv.hostPlatform.system}.default or null;
+  # Lightforge detects this command on PATH. Plasma provides the power profiles service.
+  game-performance = pkgs.writeShellApplication {
+    name = "game-performance";
+    runtimeInputs = with pkgs; [ gnugrep power-profiles-daemon systemd ];
+    text = ''
+      if ! powerprofilesctl list | grep 'performance:' >/dev/null; then
+        exec "$@"
+      fi
+
+      if [[ -n "''${GAME_PERFORMANCE_SCREENSAVER_ON:-}" ]]; then
+        exec powerprofilesctl launch -p performance -r "Game performance" -- "$@"
+      fi
+
+      exec systemd-inhibit --why "Game performance is active" -- \
+        powerprofilesctl launch -p performance -r "Game performance" -- "$@"
+    '';
+  };
   # Keep the prebuilt native Codex CLI available as a fallback to omp.
   codex = inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.codex;
 
@@ -131,7 +148,7 @@ let
       wowup-cf
     ] ++ lib.optional (xivlauncher-rb != null) xivlauncher-rb
     ++ lib.optional (curseforge != null) curseforge
-    ++ lib.optional (lightforge != null) lightforge;
+    ++ lib.optionals (lightforge != null) [ lightforge game-performance ];
 
     mac = with pkgs; [
       bat

@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   imports = [
     ../../modules/home
@@ -21,6 +22,13 @@
       "crypto"
     ];
   };
+
+  home.packages = with pkgs; [
+    antigravity-cli
+    antigravity-ide
+    antigravity-hub
+    unityhub
+  ];
 
   home.stateVersion = "24.05";
 }
