@@ -24,6 +24,7 @@
   };
 
   home.packages = with pkgs; [
+    blender
     antigravity-cli
     antigravity-ide
     antigravity-hub

@@ -23,7 +23,7 @@ let
         exec powerprofilesctl launch -p performance -r "Game performance" -- "$@"
       fi
 
-      exec systemd-inhibit --why "Game performance is active" -- \
+      exec systemd-inhibit --what=idle:sleep --why "Game performance is active" -- \
         powerprofilesctl launch -p performance -r "Game performance" -- "$@"
     '';
   };
