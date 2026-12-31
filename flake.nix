@@ -90,7 +90,7 @@
   outputs =
     inputs@{ self, nixpkgs, ... }:
     let
-      linuxSystems = builtins.trace (builtins.toJSON { inherit (inputs.lightforge) narHash rev lastModified; }) [ "x86_64-linux" "aarch64-linux" ];
+      linuxSystems = [ "x86_64-linux" "aarch64-linux" ];
       darwinSystems = [ "aarch64-darwin" ];
       allSystems = linuxSystems ++ darwinSystems;
       forEachSystem = nixpkgs.lib.genAttrs allSystems;

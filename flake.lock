@@ -318,16 +318,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795796190,
-        "narHash": "sha256-nhfLmUNqhUggMVOYmBDmRcKQjLf1Dr3h0GZTN4WQDN8=",
+        "lastModified": 1798279384,
+        "narHash": "sha256-6IBuqMNVXMSf5itWm7UsVLmVRqP+FDAQSk3iEouawKs=",
         "owner": "LightforgeProject",
         "repo": "lightforge",
-        "rev": "e9c30d89565f8efbf97a869565da882ff16f302a",
+        "rev": "a128d606e102415b2073cb58272a85afcc963feb",
         "type": "github"
       },
       "original": {
         "owner": "LightforgeProject",
-        "ref": "v1.0.0-beta.14",
+        "ref": "v1.0.0-beta.16",
         "repo": "lightforge",
         "type": "github"
       }
